@@ -45,6 +45,10 @@ int vlm_create_device(lua_State *L) {
     ioctl(device->fd, UI_SET_EVBIT, EV_KEY);
     for(int i = 0; i <= KEY_MAX; i++)
         ioctl(device->fd, UI_SET_KEYBIT, i);
+    ioctl(device->fd, UI_SET_EVBIT, EV_REL);
+    for(int i = 0; i <= REL_MAX; i++)
+        ioctl(device->fd, UI_SET_RELBIT, i);
+
 
     struct uinput_setup usetup;
     memset(&usetup, 0, sizeof(usetup));
